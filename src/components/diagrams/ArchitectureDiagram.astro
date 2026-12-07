@@ -1,0 +1,438 @@
+---
+import type { DiagramId } from '../../config/site';
+
+interface Props {
+  diagramId: DiagramId;
+}
+
+const { diagramId } = Astro.props;
+
+const diagramMeta: Record<DiagramId, { title: string; caption: string }> = {
+  'doit-vista-writeback': {
+    title: 'Databricks-Connected Fiscal BI & Dataverse Writeback Architecture',
+    caption:
+      'Figure: Enterprise ETL pipeline from SAP/DB2 through Azure Data Factory and Databricks Unity Catalog into Power BI (TMDL/DAX), paired with an embedded Model-Driven Power App for governed Dataverse writeback.',
+  },
+  'sharepoint-bulk-provisioning': {
+    title: 'SharePoint Online Hub-and-Spoke PnP PowerShell Provisioning & ShareGate Audit Architecture',
+    caption:
+      'Figure: Standardized PnP PowerShell provisioning engine deploying 200+ SharePoint spoke sites with templated navigation and RBAC, verified continuously via ShareGate access matrices.',
+  },
+  'acended-inventory-platform': {
+    title: 'Acended & OCI Autonomous Database 26ai Inventory, BOM, and WAC Accounting Architecture',
+    caption:
+      'Figure: Next.js (Google OAuth) and FastAPI connected via least-privilege roles to OCI Autonomous Database 26ai, enforcing Bill of Materials and Weighted Average Cost integrity in PL/SQL before Power BI .pbip reporting.',
+  },
+  'nifty-draft-vision-pipeline': {
+    title: 'nifty-draft Human-in-the-Loop Multi-Agent Vision & Listing Pipeline',
+    caption:
+      'Figure: Slack-triggered GCS ingestion pipeline pausing at an interactive Slack SKU approval gate before routing images to Gemini/DeepSeek vision models and saving $1.00 unpublished drafts via Nifty MCP.',
+  },
+  'edge-caddy-cloud-platform': {
+    title: 'Multi-App Edge Reverse Proxy Architecture on OCI Ampere ARM64',
+    caption:
+      'Figure: Single Caddy 2 container terminating TLS 1.3 and HTTP/3 on ports 80/443 and routing across an external Docker bridge network to isolated zero-port application stacks.',
+  },
+  'doit-project-charter-automation': {
+    title: 'Enterprise Project Charter & Contractor Timesheet Automation Architecture',
+    caption:
+      'Figure: SharePoint custom forms and Dataverse repositories automated via Power Automate validation and SMTP milestone alerts, feeding real-time Power BI executive tracking.',
+  },
+};
+
+const meta = diagramMeta[diagramId];
+---
+
+<figure class="surface-card my-8 overflow-hidden rounded-xl p-4 sm:p-6">
+  <div class="mb-3 flex items-center justify-between gap-2">
+    <span class="font-mono text-xs uppercase tracking-wider text-[var(--accent-gold)]">
+      System Architecture Diagram
+    </span>
+    <span class="font-mono text-[11px] text-[var(--text-muted)]">
+      {diagramId}
+    </span>
+  </div>
+
+  <div class="overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 sm:p-4">
+    {
+      diagramId === 'doit-vista-writeback' && (
+        <svg
+          role="img"
+          viewBox="0 0 880 330"
+          class="h-auto w-full min-w-[640px]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title>{meta.title}</title>
+          <defs>
+            <marker id="arrow-olive-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-olive)" />
+            </marker>
+            <marker id="arrow-gold-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold)" />
+            </marker>
+          </defs>
+
+          <!-- Sources -->
+          <rect x="20" y="34" width="160" height="62" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="100" y="59" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">SAP &amp; IBM DB2</text>
+          <text x="100" y="79" text-anchor="middle" fill="var(--text-muted)" font-size="11">Payroll &amp; Fiscal Sources</text>
+
+          <rect x="20" y="130" width="160" height="62" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="100" y="155" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">SQL Server (SSMS)</text>
+          <text x="100" y="175" text-anchor="middle" fill="var(--text-muted)" font-size="11">Agency Relational Store</text>
+
+          <!-- ADF + Databricks -->
+          <rect x="235" y="64" width="185" height="104" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-olive)" stroke-width="1.75" />
+          <text x="327" y="92" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-family="monospace" font-weight="700">INGEST &amp; LAKEHOUSE</text>
+          <text x="327" y="114" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Azure Data Factory</text>
+          <text x="327" y="134" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Azure Databricks</text>
+          <text x="327" y="152" text-anchor="middle" fill="var(--text-muted)" font-size="11">Medallion + Unity Catalog</text>
+
+          <!-- Power BI -->
+          <rect x="475" y="42" width="190" height="126" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-gold)" stroke-width="1.75" />
+          <text x="570" y="68" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">SEMANTIC LAYER</text>
+          <text x="570" y="92" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700">Power BI Service</text>
+          <text x="570" y="113" text-anchor="middle" fill="var(--text-secondary)" font-size="11">DAX · Power Query (M)</text>
+          <text x="570" y="131" text-anchor="middle" fill="var(--text-secondary)" font-size="11">TMDL · Dev/Test/Prod</text>
+          <text x="570" y="149" text-anchor="middle" fill="var(--text-muted)" font-size="11">Fiscal &amp; Payroll Dashboards</text>
+
+          <!-- Embedded Power App Writeback -->
+          <rect x="460" y="210" width="398" height="94" rx="10" fill="var(--bg-surface)" stroke="var(--accent-olive)" stroke-width="1.75" />
+          <text x="659" y="234" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-family="monospace" font-weight="700">GOVERNED WRITEBACK (DoIT-VISTA-Writeback)</text>
+          <text x="659" y="258" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Model-Driven Power App + Microsoft Dataverse</text>
+          <text x="659" y="279" text-anchor="middle" fill="var(--text-muted)" font-size="11">Reconcile records in-report without CSV exports</text>
+
+          <!-- Analysts -->
+          <rect x="715" y="64" width="140" height="82" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="785" y="98" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Agency Analysts</text>
+          <text x="785" y="119" text-anchor="middle" fill="var(--text-muted)" font-size="11">&amp; Fiscal Leadership</text>
+
+          <!-- Connectors -->
+          <line x1="180" y1="65" x2="230" y2="96" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-1)" />
+          <line x1="180" y1="160" x2="230" y2="132" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-1)" />
+          <line x1="420" y1="112" x2="470" y2="112" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-1)" />
+          <line x1="665" y1="105" x2="710" y2="105" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-1)" />
+          <line x1="785" y1="146" x2="785" y2="204" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-1)" />
+          <line x1="570" y1="210" x2="570" y2="173" stroke="var(--accent-gold)" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-gold-1)" />
+          <text x="580" y="195" fill="var(--accent-gold)" font-size="10" font-family="monospace">Dataverse Direct Refresh</text>
+        </svg>
+      )
+    }
+
+    {
+      diagramId === 'sharepoint-bulk-provisioning' && (
+        <svg
+          role="img"
+          viewBox="0 0 880 330"
+          class="h-auto w-full min-w-[640px]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title>{meta.title}</title>
+          <defs>
+            <marker id="arrow-olive-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-olive)" />
+            </marker>
+            <marker id="arrow-gold-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold)" />
+            </marker>
+          </defs>
+
+          <!-- Inputs -->
+          <rect x="22" y="50" width="175" height="90" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="109" y="80" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Site Manifest &amp; Config</text>
+          <text x="109" y="102" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Hub IDs · RBAC Groups</text>
+          <text x="109" y="120" text-anchor="middle" fill="var(--text-muted)" font-size="11">Site Templates &amp; Nav</text>
+
+          <!-- PnP PowerShell Engine -->
+          <rect x="245" y="34" width="210" height="122" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-gold)" stroke-width="1.75" />
+          <text x="350" y="60" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">AUTOMATION ENGINE</text>
+          <text x="350" y="85" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700">PnP PowerShell Suite</text>
+          <text x="350" y="106" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Idempotent Provisioning</text>
+          <text x="350" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Hub Binding &amp; Permissions</text>
+          <text x="350" y="142" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-weight="600">&gt;80% Overhead Reduction</text>
+
+          <!-- M365 GCC Tenant -->
+          <rect x="515" y="24" width="340" height="145" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-olive)" stroke-width="1.75" />
+          <text x="685" y="48" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-family="monospace" font-weight="700">M365 GCC / GCC HIGH TENANT</text>
+          <rect x="540" y="62" width="130" height="86" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.25" />
+          <text x="605" y="90" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700">Central Hub Site</text>
+          <text x="605" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11">Shared Navigation</text>
+          <text x="605" y="128" text-anchor="middle" fill="var(--text-muted)" font-size="11">Search &amp; Policies</text>
+
+          <rect x="695" y="62" width="140" height="86" rx="6" fill="var(--bg-surface)" stroke="var(--accent-gold)" stroke-width="1.25" />
+          <text x="765" y="90" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700">200+ Spoke Sites</text>
+          <text x="765" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11">Standard Templates</text>
+          <text x="765" y="128" text-anchor="middle" fill="var(--text-muted)" font-size="11">Least-Privilege RBAC</text>
+
+          <!-- Governance & Audit Loop -->
+          <rect x="245" y="210" width="610" height="88" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="550" y="235" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">CONTINUOUS GOVERNANCE &amp; SECURITY BASELINE</text>
+          <text x="550" y="259" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">ShareGate Access Matrices · Entra ID · Microsoft Purview</text>
+          <text x="550" y="280" text-anchor="middle" fill="var(--text-muted)" font-size="11">Detects permission drift, cleans up groups &amp; verifies state baselines</text>
+
+          <line x1="197" y1="95" x2="240" y2="95" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-2)" />
+          <line x1="455" y1="95" x2="510" y2="95" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-2)" />
+          <line x1="670" y1="105" x2="691" y2="105" stroke="var(--accent-gold)" stroke-width="1.5" marker-end="url(#arrow-gold-2)" />
+          <line x1="685" y1="169" x2="685" y2="204" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-2)" />
+          <line x1="350" y1="210" x2="350" y2="162" stroke="var(--accent-gold)" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-gold-2)" />
+        </svg>
+      )
+    }
+
+    {
+      diagramId === 'acended-inventory-platform' && (
+        <svg
+          role="img"
+          viewBox="0 0 880 340"
+          class="h-auto w-full min-w-[640px]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title>{meta.title}</title>
+          <defs>
+            <marker id="arrow-olive-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-olive)" />
+            </marker>
+            <marker id="arrow-gold-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold)" />
+            </marker>
+          </defs>
+
+          <!-- Web & API -->
+          <rect x="20" y="34" width="175" height="90" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="107" y="62" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Acended (Next.js)</text>
+          <text x="107" y="83" text-anchor="middle" fill="var(--text-secondary)" font-size="11">TypeScript + Tailwind</text>
+          <text x="107" y="103" text-anchor="middle" fill="var(--accent-gold)" font-size="11">Google OAuth Session</text>
+
+          <rect x="20" y="160" width="175" height="96" rx="8" fill="var(--bg-surface)" stroke="var(--accent-olive)" stroke-width="1.5" />
+          <text x="107" y="188" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">FastAPI Services</text>
+          <text x="107" y="209" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Least-Privilege DB Roles</text>
+          <text x="107" y="229" text-anchor="middle" fill="var(--text-muted)" font-size="11">App Role vs. AI Role</text>
+
+          <!-- OCI Autonomous DB -->
+          <rect x="245" y="28" width="405" height="292" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-gold)" stroke-width="1.75" />
+          <text x="447" y="54" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">OCI AUTONOMOUS DATABASE 26ai (RELATIONAL CORE)</text>
+
+          <rect x="268" y="72" width="170" height="58" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.25" />
+          <text x="353" y="96" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-family="monospace" font-weight="700">TBL_COMPONENTS</text>
+          <text x="353" y="115" text-anchor="middle" fill="var(--text-muted)" font-size="11">Raw Units &amp; Cost Basis</text>
+
+          <rect x="458" y="72" width="170" height="58" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.25" />
+          <text x="543" y="96" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-family="monospace" font-weight="700">TBL_PRODUCTS</text>
+          <text x="543" y="115" text-anchor="middle" fill="var(--text-muted)" font-size="11">Sellable SKUs &amp; Bundles</text>
+
+          <rect x="268" y="146" width="170" height="58" rx="6" fill="var(--bg-surface)" stroke="var(--accent-olive)" stroke-width="1.25" />
+          <text x="353" y="170" text-anchor="middle" fill="var(--accent-olive)" font-size="12" font-family="monospace" font-weight="700">TBL_BOM</text>
+          <text x="353" y="189" text-anchor="middle" fill="var(--text-muted)" font-size="11">Bill of Materials Mapping</text>
+
+          <rect x="458" y="146" width="170" height="58" rx="6" fill="var(--bg-surface)" stroke="var(--accent-olive)" stroke-width="1.25" />
+          <text x="543" y="170" text-anchor="middle" fill="var(--accent-olive)" font-size="12" font-family="monospace" font-weight="700">TBL_SALES_LEDGER</text>
+          <text x="543" y="189" text-anchor="middle" fill="var(--text-muted)" font-size="11">Audited Cost-at-Sale</text>
+
+          <rect x="268" y="220" width="360" height="82" rx="6" fill="var(--bg-surface)" stroke="var(--accent-gold)" stroke-width="1.25" />
+          <text x="448" y="244" text-anchor="middle" fill="var(--accent-gold)" font-size="12" font-family="monospace" font-weight="700">PL/SQL: SP_ADD_INVENTORY &amp; Triggers</text>
+          <text x="448" y="264" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Enforces Weighted Average Cost (WAC)</text>
+          <text x="448" y="284" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-family="monospace">V_AVAILABLE_INVENTORY · V_SALES_FINANCIALS</text>
+
+          <!-- BI & APEX -->
+          <rect x="695" y="54" width="165" height="90" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="777" y="84" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Power BI (.pbip)</text>
+          <text x="777" y="105" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Margin &amp; Sell-Through</text>
+          <text x="777" y="123" text-anchor="middle" fill="var(--text-muted)" font-size="11">Semantic Analytics</text>
+
+          <rect x="695" y="180" width="165" height="82" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="777" y="210" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Oracle APEX</text>
+          <text x="777" y="230" text-anchor="middle" fill="var(--text-muted)" font-size="11">Admin &amp; Ledger Views</text>
+
+          <line x1="107" y1="124" x2="107" y2="154" stroke="var(--accent-gold)" stroke-width="1.5" marker-end="url(#arrow-gold-3)" />
+          <line x1="195" y1="208" x2="240" y2="208" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-3)" />
+          <line x1="650" y1="100" x2="690" y2="100" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-3)" />
+          <line x1="650" y1="220" x2="690" y2="220" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-3)" />
+        </svg>
+      )
+    }
+
+    {
+      diagramId === 'nifty-draft-vision-pipeline' && (
+        <svg
+          role="img"
+          viewBox="0 0 880 340"
+          class="h-auto w-full min-w-[640px]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title>{meta.title}</title>
+          <defs>
+            <marker id="arrow-olive-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-olive)" />
+            </marker>
+            <marker id="arrow-gold-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold)" />
+            </marker>
+          </defs>
+
+          <!-- Step 1: Slack Trigger -->
+          <rect x="20" y="42" width="155" height="96" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="97" y="69" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Slack Events API</text>
+          <text x="97" y="90" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace">@bot run</text>
+          <text x="97" y="108" text-anchor="middle" fill="var(--text-muted)" font-size="11">dry-run · limit=N</text>
+
+          <!-- Step 2: GCS Ingestion -->
+          <rect x="215" y="42" width="165" height="96" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="297" y="69" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">GCS Bucket</text>
+          <text x="297" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="monospace">nifty_draft_ingestion</text>
+          <text x="297" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11">SKU Crop + Weight Offset</text>
+
+          <!-- Step 3: HITL Gate -->
+          <rect x="420" y="28" width="215" height="124" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-gold)" stroke-width="2" />
+          <text x="527" y="54" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">HUMAN-IN-THE-LOOP GATE</text>
+          <text x="527" y="79" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Interactive Slack Review</text>
+          <text x="527" y="100" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Cropped SKU Photo + Parsed ID</text>
+          <text x="527" y="122" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-weight="600">[Edit SKU] [Approve All] [Abort]</text>
+
+          <!-- Step 4: Multi-Model Vision -->
+          <rect x="675" y="42" width="185" height="96" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-olive)" stroke-width="1.75" />
+          <text x="767" y="68" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-family="monospace" font-weight="700">VISION ROUTER</text>
+          <text x="767" y="90" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Gemini / DeepSeek</text>
+          <text x="767" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11">Tape Measure &amp; Tag Extraction</text>
+
+          <!-- Step 5: Nifty MCP & Archival -->
+          <rect x="215" y="206" width="320" height="96" rx="10" fill="var(--bg-surface)" stroke="var(--accent-olive)" stroke-width="1.75" />
+          <text x="375" y="232" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-family="monospace" font-weight="700">DRAFT-FIRST SAFETY RAIL</text>
+          <text x="375" y="255" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Nifty MCP Server (Unpublished Drafts)</text>
+          <text x="375" y="276" text-anchor="middle" fill="var(--text-muted)" font-size="11">Saves $1.00 drafts; never auto-publishes</text>
+
+          <rect x="575" y="206" width="285" height="96" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="717" y="232" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">IDEMPOTENT ARCHIVAL</text>
+          <text x="717" y="255" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">processed/ Timestamped Prefix</text>
+          <text x="717" y="276" text-anchor="middle" fill="var(--text-muted)" font-size="11">Moves on non-dry success; failures retry</text>
+
+          <line x1="175" y1="90" x2="210" y2="90" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-4)" />
+          <line x1="380" y1="90" x2="415" y2="90" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-4)" />
+          <line x1="635" y1="90" x2="670" y2="90" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-4)" />
+          <line x1="767" y1="138" x2="767" y2="200" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-4)" />
+          <line x1="575" y1="254" x2="541" y2="254" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-4)" />
+        </svg>
+      )
+    }
+
+    {
+      diagramId === 'edge-caddy-cloud-platform' && (
+        <svg
+          role="img"
+          viewBox="0 0 880 340"
+          class="h-auto w-full min-w-[640px]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title>{meta.title}</title>
+          <defs>
+            <marker id="arrow-olive-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-olive)" />
+            </marker>
+            <marker id="arrow-gold-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold)" />
+            </marker>
+          </defs>
+
+          <!-- Internet -->
+          <rect x="20" y="110" width="140" height="110" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="90" y="148" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">HTTPS Traffic</text>
+          <text x="90" y="169" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace">Ports 80 / 443</text>
+          <text x="90" y="189" text-anchor="middle" fill="var(--text-muted)" font-size="11">TLS 1.3 · HTTP/3</text>
+
+          <!-- Edge Caddy -->
+          <rect x="205" y="74" width="215" height="182" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-gold)" stroke-width="2" />
+          <text x="312" y="102" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">OCI AMPERE A1 ARM64</text>
+          <text x="312" y="128" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700">edge-caddy (Caddy 2)</text>
+          <text x="312" y="150" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Auto Let's Encrypt TLS</text>
+          <text x="312" y="170" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Per-App site.caddy Drop-in</text>
+          <text x="312" y="192" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-family="monospace">caddy validate + reload</text>
+          <text x="312" y="214" text-anchor="middle" fill="var(--text-muted)" font-size="11">Zero-Downtime Reloads</text>
+
+          <!-- Docker Bridge -->
+          <rect x="462" y="44" width="54" height="242" rx="8" fill="var(--bg-surface)" stroke="var(--accent-olive)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="489" y="165" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-family="monospace" font-weight="700" transform="rotate(-90 489 165)">
+            Docker Bridge: edge
+          </text>
+
+          <!-- Isolated Stacks -->
+          <rect x="556" y="34" width="302" height="74" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="707" y="61" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">acended-app Stack</text>
+          <text x="707" y="82" text-anchor="middle" fill="var(--text-muted)" font-size="11">Next.js + FastAPI · Zero Public Host Ports</text>
+
+          <rect x="556" y="128" width="302" height="74" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="707" y="155" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">nifty-draft Stack</text>
+          <text x="707" y="176" text-anchor="middle" fill="var(--text-muted)" font-size="11">Python Webhook + Worker · Zero Public Host Ports</text>
+
+          <rect x="556" y="222" width="302" height="74" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="707" y="249" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">mtg-tcgplayer-lister Stack</text>
+          <text x="707" y="270" text-anchor="middle" fill="var(--text-muted)" font-size="11">Static Web Utility + Healthcheck · Isolated</text>
+
+          <line x1="160" y1="165" x2="199" y2="165" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-5)" />
+          <line x1="420" y1="165" x2="458" y2="165" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-5)" />
+          <line x1="516" y1="71" x2="550" y2="71" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-5)" />
+          <line x1="516" y1="165" x2="550" y2="165" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-5)" />
+          <line x1="516" y1="259" x2="550" y2="259" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-5)" />
+        </svg>
+      )
+    }
+
+    {
+      diagramId === 'doit-project-charter-automation' && (
+        <svg
+          role="img"
+          viewBox="0 0 880 330"
+          class="h-auto w-full min-w-[640px]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title>{meta.title}</title>
+          <defs>
+            <marker id="arrow-olive-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-olive)" />
+            </marker>
+            <marker id="arrow-gold-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold)" />
+            </marker>
+          </defs>
+
+          <!-- Intake -->
+          <rect x="20" y="42" width="195" height="90" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="117" y="70" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">SharePoint Custom Forms</text>
+          <text x="117" y="92" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Project Charter Intake</text>
+          <text x="117" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="11">Client-Side Validation</text>
+
+          <rect x="20" y="176" width="195" height="90" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="117" y="204" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Contractor Timesheets</text>
+          <text x="117" y="226" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Microsoft Dataverse</text>
+          <text x="117" y="244" text-anchor="middle" fill="var(--text-muted)" font-size="11">Structured Repository</text>
+
+          <!-- Orchestration -->
+          <rect x="275" y="78" width="245" height="150" rx="10" fill="var(--bg-elevated)" stroke="var(--accent-gold)" stroke-width="1.75" />
+          <text x="397" y="106" text-anchor="middle" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">POWER AUTOMATE LAYER</text>
+          <text x="397" y="132" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700">Automated Workflow Engine</text>
+          <text x="397" y="155" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Environment Variables &amp; Routing</text>
+          <text x="397" y="175" text-anchor="middle" fill="var(--text-secondary)" font-size="11">Data Integrity &amp; Approval Logic</text>
+          <text x="397" y="198" text-anchor="middle" fill="var(--accent-olive)" font-size="11" font-weight="600">Automated SMTP Milestone Badges</text>
+
+          <!-- Outputs -->
+          <rect x="580" y="42" width="275" height="92" rx="8" fill="var(--bg-surface)" stroke="var(--accent-olive)" stroke-width="1.5" />
+          <text x="717" y="72" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Stakeholder SMTP Notifications</text>
+          <text x="717" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="11">Automated milestone alerts &amp; status badges</text>
+          <text x="717" y="112" text-anchor="middle" fill="var(--text-muted)" font-size="11">Replaces manual email follow-ups</text>
+
+          <rect x="580" y="174" width="275" height="92" rx="8" fill="var(--bg-surface)" stroke="var(--accent-gold)" stroke-width="1.5" />
+          <text x="717" y="204" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Power BI Executive Tracking</text>
+          <text x="717" y="226" text-anchor="middle" fill="var(--text-muted)" font-size="11">Real-time charter &amp; contractor hours visibility</text>
+          <text x="717" y="244" text-anchor="middle" fill="var(--text-muted)" font-size="11">Unified audit trail across agency projects</text>
+
+          <line x1="215" y1="88" x2="270" y2="122" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-6)" />
+          <line x1="215" y1="220" x2="270" y2="186" stroke="var(--accent-olive)" stroke-width="1.75" marker-end="url(#arrow-olive-6)" />
+          <line x1="520" y1="122" x2="574" y2="88" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-6)" />
+          <line x1="520" y1="186" x2="574" y2="220" stroke="var(--accent-gold)" stroke-width="1.75" marker-end="url(#arrow-gold-6)" />
+        </svg>
+      )
+    }
+  </div>
+
+  <figcaption class="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+    {meta.caption}
+  </figcaption>
+</figure>

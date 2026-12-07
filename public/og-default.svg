@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#faf8f3" />
+  <rect x="48" y="48" width="1104" height="534" rx="14" fill="#ffffff" stroke="#dcd6c8" stroke-width="2" />
+  <rect x="96" y="102" width="76" height="76" rx="12" fill="#faf8f3" stroke="#866316" stroke-width="2" />
+  <text x="134" y="150" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" fill="#1c1d21">IS</text>
+
+  <text x="96" y="255" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#1c1d21">
+    Ignacio Serrano
+  </text>
+  <text x="96" y="316" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="#866316">
+    Enterprise Data Engineer · M365 / Power Platform Architect · Applied AI Builder
+  </text>
+  <text x="96" y="382" font-family="system-ui, -apple-system, sans-serif" font-size="23" fill="#3e4047">
+    State of Illinois DoIT · M.S. Data Analytics (NIU) · PSM I · U.S. Army Veteran
+  </text>
+
+  <rect x="96" y="454" width="290" height="48" rx="6" fill="#f2efe7" stroke="#3b5a35" stroke-width="1.5" />
+  <text x="241" y="485" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" fill="#3b5a35">
+    Power BI · Databricks · Dataverse
+  </text>
+
+  <rect x="406" y="454" width="290" height="48" rx="6" fill="#f2efe7" stroke="#3b5a35" stroke-width="1.5" />
+  <text x="551" y="485" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" fill="#3b5a35">
+    M365 GCC · PnP PowerShell
+  </text>
+
+  <rect x="716" y="454" width="310" height="48" rx="6" fill="#f2efe7" stroke="#866316" stroke-width="1.5" />
+  <text x="871" y="485" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" fill="#866316">
+    OCI Autonomous DB · Python · MCP
+  </text>
+</svg>

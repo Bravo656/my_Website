@@ -1,0 +1,198 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+
+const hasCustomPdf = fs.existsSync(
+  path.resolve(process.cwd(), 'public', 'resume.pdf')
+);
+---
+
+<BaseLayout
+  title={`Resume — ${siteConfig.name}`}
+  description="Executive print-optimized resume for Ignacio Serrano: Enterprise Data Engineer, M365 / Power Platform Architect & Applied AI Builder."
+>
+  <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+    <!-- Action Bar (hidden during print) -->
+    <div class="no-print mb-8 flex flex-col justify-between gap-4 border-y border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-5 sm:flex-row sm:items-center">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+          Executive Recruiter Resume
+        </p>
+        <p class="mt-1 text-sm text-[var(--text-secondary)]">
+          Formatted cleanly for screen review or single-click PDF export via browser print.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        {
+          hasCustomPdf && (
+            <a
+              href="/resume.pdf"
+              download
+              class="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--accent-olive)] bg-[var(--accent-olive-tint)] px-4 py-2 text-sm font-semibold text-[var(--accent-olive)] no-underline hover:opacity-90"
+            >
+              Download PDF
+            </a>
+          )
+        }
+        <button
+          id="print-resume-btn"
+          type="button"
+          class="inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--text-primary)] px-4 py-2 text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[var(--accent-olive-strong)]"
+        >
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Printable Resume Sheet -->
+    <article class="surface-card rounded-xl p-6 sm:p-10">
+      <header class="border-b border-[var(--border-strong)] pb-5">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <h1 class="font-serif-display text-3xl text-[var(--text-primary)] sm:text-4xl">
+              {siteConfig.name}
+            </h1>
+            <p class="mt-1 text-sm font-semibold text-[var(--accent-gold)]">
+              {siteConfig.headline}
+            </p>
+          </div>
+          <div class="font-mono text-xs text-[var(--text-muted)] sm:text-right">
+            <p>{siteConfig.location}</p>
+            <p>Remote &amp; Illinois / Midwest</p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[var(--text-secondary)]">
+          <a
+            href={siteConfig.social.linkedin.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="no-underline hover:text-[var(--accent-gold)]"
+          >
+            linkedin.com/{siteConfig.social.linkedin.handle}
+          </a>
+          <a
+            href={siteConfig.social.github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="no-underline hover:text-[var(--accent-olive)]"
+          >
+            {siteConfig.social.github.handle}
+          </a>
+          <a
+            href="/contact"
+            class="no-print no-underline hover:text-[var(--accent-gold)]"
+          >
+            Contact Form (/contact)
+          </a>
+        </div>
+      </header>
+
+      <!-- Executive Summary -->
+      <section class="mt-6">
+        <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-olive)]">
+          Profile Summary
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          Enterprise Data Engineer and Microsoft 365 / Power Platform Architect bridging regulated Government Community Cloud infrastructure (M365 GCC/GCC High, PnP PowerShell, Dataverse) with lakehouse analytics (Azure Databricks, Azure Data Factory, Power BI DAX/TMDL) and self-hosted full-stack cloud &amp; applied AI systems (OCI Autonomous Database 26ai, FastAPI, Next.js, MCP).
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section class="mt-7">
+        <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-olive)]">
+          Experience
+        </h2>
+        <div class="mt-4 space-y-6">
+          {
+            siteConfig.careerHistory.map((job) => (
+              <div>
+                <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                  <div>
+                    <h3 class="text-base font-bold text-[var(--text-primary)]">
+                      {job.role}
+                    </h3>
+                    <p class="text-xs font-semibold text-[var(--text-secondary)]">
+                      {job.organization} · {job.location}
+                    </p>
+                  </div>
+                  <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">
+                    {job.period}
+                  </span>
+                </div>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {job.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section class="mt-7 grid gap-6 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-2">
+        <div>
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-olive)]">
+            Education
+          </h2>
+          <div class="mt-3 space-y-3">
+            {
+              siteConfig.education.map((edu) => (
+                <div>
+                  <p class="text-sm font-bold text-[var(--text-primary)]">
+                    {edu.credential}
+                  </p>
+                  <p class="text-xs text-[var(--text-secondary)]">
+                    {edu.institution} · {edu.period}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-olive)]">
+            Certifications
+          </h2>
+          <ul class="mt-3 space-y-1.5 text-xs text-[var(--text-secondary)]">
+            {
+              siteConfig.certifications.map((cert) => (
+                <li>
+                  <strong class="text-[var(--text-primary)]">{cert.name}</strong> — {cert.issuer} ({cert.issued})
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Core Skills Summary -->
+      <section class="mt-7 border-t border-[var(--border-subtle)] pt-6">
+        <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-olive)]">
+          Core Technical Skills
+        </h2>
+        <div class="mt-3 space-y-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+          {
+            siteConfig.skillGroups.map((group) => (
+              <p>
+                <strong class="text-[var(--text-primary)]">{group.domain}:</strong>{' '}
+                {group.skills.join(' · ')}
+              </p>
+            ))
+          }
+        </div>
+      </section>
+    </article>
+  </section>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-resume-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

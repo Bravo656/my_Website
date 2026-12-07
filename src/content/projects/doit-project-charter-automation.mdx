@@ -1,0 +1,50 @@
+---
+title: "Enterprise Project Charter & Contractor Timesheet Automation"
+shortTitle: "DoIT Charter & Timesheet Platform"
+slug: "doit-project-charter-automation"
+domain: "Workflow Modernization · Power Platform"
+category: "M365 & Power Platform"
+summary: "Modernized legacy agency project tracking and contractor time reporting using SharePoint custom forms, Microsoft Dataverse, Power Automate validation/SMTP notifications, and Power BI tracking."
+impactMetric: "Replaced manual email chains and static spreadsheets with validated Dataverse workflows and live Power BI tracking"
+featured: false
+order: 6
+role: "Information Services Specialist II"
+context: "Enterprise (State of Illinois DoIT)"
+stack:
+  - "SharePoint Online"
+  - "Microsoft Dataverse"
+  - "Power Apps"
+  - "Power Automate"
+  - "Power BI"
+  - "SMTP Notifications"
+diagramId: "doit-project-charter-automation"
+systemBadges:
+  - label: "State of Illinois DoIT Power Platform"
+    kind: "environment"
+screenshotNote: "Agency workflow interfaces and project records are internal; architecture flow is shown above."
+---
+
+import ArchitectureDiagram from '../../components/diagrams/ArchitectureDiagram.astro';
+
+## Problem Statement
+
+Legacy project charter approvals and contractor timesheet tracking relied on manual document handoffs, ad-hoc email threads, and disconnected spreadsheets—making milestone status difficult to audit and delaying executive visibility into resource utilization.
+
+## System Architecture
+
+<ArchitectureDiagram diagramId="doit-project-charter-automation" />
+
+Two complementary Power Platform workflows modernized intake and reporting:
+
+1. **Automated Project Charter System:** Custom **SharePoint Online** intake forms enforce required metadata and client-side data validation before triggering **Power Automate** approval and milestone flows—including automated **SMTP milestone badge notifications** parameterized with Power Platform environment variables.
+2. **Dataverse Contractor Timesheet Repository:** Standardized contractor time entries are captured cleanly inside **Microsoft Dataverse** via structured Power Platform forms and flows, feeding real-time **Power BI** executive tracking dashboards.
+
+## Engineering & Safety Decisions
+
+- **Environment Variables for Clean Promotion:** Routing addresses, list identifiers, and SMTP notification targets are stored in Power Platform environment variables so flows move cleanly between Dev, Test, and Prod without hardcoded strings.
+- **Validation at Intake:** Enforcing field-level rules at form submission prevents incomplete records from entering Dataverse or skewing downstream Power BI metrics.
+
+## Technical Stack & Outcomes
+
+- **Eliminated Manual Status Chasing:** Automated milestone notifications keep project sponsors and leads aligned automatically as charter phases progress.
+- **Real-Time Executive Visibility:** Replaced periodic manual spreadsheet rollups with live Power BI reporting backed by structured Dataverse records.

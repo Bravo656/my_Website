@@ -1,0 +1,51 @@
+---
+title: "Enterprise SharePoint Online Bulk Provisioning & Governance Automation"
+shortTitle: "200+ SharePoint Site Automation"
+slug: "sharepoint-bulk-provisioning"
+domain: "Enterprise IT Automation · Microsoft 365 GCC Governance"
+category: "M365 & Power Platform"
+summary: "PnP PowerShell automation suite standardizing end-to-end provisioning, hub navigation binding, and RBAC permission templates across 200+ SharePoint Online spoke sites in M365 GCC/GCC High."
+impactMetric: "Cut manual SharePoint site deployment overhead by over 80% across 200+ spoke sites"
+featured: true
+order: 2
+role: "Information Services Specialist II"
+context: "Enterprise (State of Illinois DoIT)"
+stack:
+  - "Microsoft 365 GCC / GCC High"
+  - "SharePoint Online"
+  - "PnP PowerShell"
+  - "ShareGate"
+  - "Entra ID"
+  - "Microsoft Purview"
+diagramId: "sharepoint-bulk-provisioning"
+systemBadges:
+  - label: "M365 GCC / GCC High Tenant"
+    kind: "environment"
+screenshotNote: "Tenant URLs, agency site hierarchies, and internal security groups are intentionally omitted per public-safe governance standards."
+---
+
+import ArchitectureDiagram from '../../components/diagrams/ArchitectureDiagram.astro';
+
+## Problem Statement
+
+Manually provisioning and configuring hundreds of agency SharePoint Online sites created persistent bottlenecks: inconsistent library and navigation layouts, permission drift over time, and significant administrative hours spent repeating boilerplate setup steps inside regulated M365 Government Community Cloud (GCC / GCC High) environments.
+
+## System Architecture
+
+<ArchitectureDiagram diagramId="sharepoint-bulk-provisioning" />
+
+A declarative **PnP PowerShell** automation suite reads structured site manifests and applies standardized configurations idempotently across target site collections. Each newly provisioned spoke site is bound automatically to its centralized organizational hub, seeded with standardized templates and metadata columns, and assigned least-privilege **Entra ID** security groups.
+
+Following deployment, **ShareGate** permission matrices and **Microsoft Purview** compliance controls run continuous access audits across the hub-and-spoke topology to detect and remediate over-privileged accounts.
+
+## Engineering & Safety Decisions
+
+- **Idempotent Provisioning Scripts:** Scripts validate existing hub bindings, content types, and group memberships before mutating state, enabling safe re-runs across batches without duplicating lists or breaking inherited permissions.
+- **Template Standardization Over One-Off Fixes:** Enforcing uniform hub navigation and permission tiers at provisioning time prevents permission sprawl before agency teams begin uploading documents.
+- **Continuous Access-Matrix Verification:** Pairing PnP PowerShell deployment with ShareGate permission audits provides an independent verification layer to maintain state security baselines.
+
+## Technical Stack & Outcomes
+
+- **Over 80% Deployment Overhead Reduction:** Replaced repetitive manual site creation with repeatable, auditable bulk automation across **200+ SharePoint Online spoke sites**.
+- **Consistent Security Posture:** Standardized RBAC boundaries and hub-and-spoke governance across M365 GCC/GCC High, SharePoint Online, Microsoft Teams, and OneDrive.
+- **Cleaner Operational Handoffs:** Documented provisioning runbooks and permission matrices for Tier 2/3 administrative support and agency onboarding.

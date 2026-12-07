@@ -1,0 +1,23 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<div class="grid gap-8 md:grid-cols-2">
+  {
+    siteConfig.skillGroups.map((group) => (
+      <section class="border-t border-[var(--border-strong)] pt-5">
+        <h3 class="font-serif-display text-xl text-[var(--text-primary)]">
+          {group.domain}
+        </h3>
+        <p class="mt-1 text-xs text-[var(--text-muted)]">{group.summary}</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {group.skills.map((skill) => (
+            <li class="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
+              {skill}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

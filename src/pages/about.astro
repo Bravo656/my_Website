@@ -1,0 +1,214 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SkillMatrix from '../components/SkillMatrix.astro';
+import { siteConfig } from '../config/site';
+import headshotImg from '../assets/headshot.png';
+---
+
+<BaseLayout
+  title={`About — ${siteConfig.name}`}
+  description="Career arc, engineering principles, education, certifications, and technical domain matrix for Ignacio Serrano."
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+    <!-- Narrative Intro -->
+    <div class="grid gap-8 border-b border-[var(--border-subtle)] pb-12 md:grid-cols-[1.45fr_0.65fr] md:items-start">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+          Background &amp; Engineering Philosophy
+        </p>
+        <h1 class="font-serif-display mt-2 text-3xl leading-tight text-[var(--text-primary)] sm:text-4xl">
+          From Army Logistics to Enterprise Data, M365 Governance, and Applied AI
+        </h1>
+        <div class="mt-5 max-w-2xl space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
+          <p>
+            My path into systems and data engineering started in the <strong class="text-[var(--text-primary)]">U.S. Army at Fort Campbell</strong>, coordinating transportation and ammunition supply logistics under strict safety and accountability rules. That foundation taught me how to document procedures clearly, verify safety rails before execution, and stay methodical under pressure.
+          </p>
+          <p>
+            After earning a <strong class="text-[var(--text-primary)]">B.A. in Psychology</strong> from Aurora University and an <strong class="text-[var(--text-primary)]">M.S. in Data Analytics</strong> from Northern Illinois University, I joined the <strong class="text-[var(--text-primary)]">State of Illinois Department of Innovation &amp; Technology (DoIT)</strong>, where I administer Microsoft 365 Government Community Cloud (GCC / GCC High) environments and engineer PowerShell automation, Databricks-connected Power BI semantic models, and Dataverse applications.
+          </p>
+          <p>
+            Outside enterprise IT, I operate <strong class="text-[var(--text-primary)]">FigureItOut</strong>, an independent multi-channel e-commerce operation powered end-to-end by software I architected myself: an OCI Autonomous Database 26ai inventory and accounting ledger, a Next.js + FastAPI stack, and containerized Python/MCP human-in-the-loop vision workflows.
+          </p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a
+            href="/resume"
+            class="inline-flex min-h-10 items-center rounded-md bg-[var(--text-primary)] px-4 py-2 text-sm font-semibold text-[#faf8f3] no-underline hover:bg-[var(--accent-olive-strong)]"
+          >
+            View Printable Resume
+          </a>
+          <a
+            href="/projects"
+            class="inline-flex min-h-10 items-center border-b border-[var(--accent-olive)] pb-0.5 text-sm font-semibold text-[var(--text-primary)] no-underline hover:text-[var(--accent-olive)]"
+          >
+            Read Case Studies
+          </a>
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-[250px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
+        <div class="overflow-hidden rounded-md bg-[var(--bg-elevated)]">
+          <Image
+            src={headshotImg}
+            alt="Portrait of Ignacio Serrano"
+            widths={[320, 520]}
+            sizes="250px"
+            class="aspect-[4/5] w-full object-cover object-top"
+          />
+        </div>
+        <div class="px-1.5 pt-2.5 pb-1 text-xs">
+          <p class="font-semibold text-[var(--text-primary)]">{siteConfig.legalName}</p>
+          <p class="font-mono text-[11px] text-[var(--text-muted)]">{siteConfig.location}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Engineering Principles -->
+    <div class="py-12 border-b border-[var(--border-subtle)]">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-olive)]">
+        How I Build
+      </p>
+      <h2 class="font-serif-display mt-1 text-2xl text-[var(--text-primary)] sm:text-3xl">
+        Engineering &amp; Operational Principles
+      </h2>
+      <div class="mt-7 grid gap-8 md:grid-cols-3">
+        {
+          siteConfig.engineeringPrinciples.map((principle) => (
+            <article class="border-t border-[var(--border-strong)] pt-4">
+              <h3 class="font-serif-display text-xl text-[var(--text-primary)]">
+                {principle.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {principle.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Career History Timeline -->
+    <div class="py-12 border-b border-[var(--border-subtle)]">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+        Experience Timeline
+      </p>
+      <h2 class="font-serif-display mt-1 text-2xl text-[var(--text-primary)] sm:text-3xl">
+        Career History
+      </h2>
+
+      <div class="mt-8 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-strong)]">
+        {
+          siteConfig.careerHistory.map((job) => (
+            <article class="py-7 grid gap-4 md:grid-cols-[200px_1fr]">
+              <div class="font-mono text-xs text-[var(--text-muted)] space-y-1">
+                <p class="font-semibold text-[var(--accent-gold)]">{job.period}</p>
+                <p>{job.location}</p>
+              </div>
+
+              <div>
+                <h3 class="font-serif-display text-2xl text-[var(--text-primary)]">
+                  {job.role}
+                </h3>
+                <p class="mt-0.5 text-sm font-semibold text-[var(--accent-olive)]">
+                  {job.organization}
+                </p>
+
+                <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {job.summary}
+                </p>
+
+                <ul class="mt-4 max-w-2xl space-y-2 text-sm text-[var(--text-secondary)]">
+                  {job.bullets.map((bullet) => (
+                    <li class="flex items-start gap-2.5">
+                      <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-gold)]" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul class="mt-4 flex flex-wrap gap-1.5 pt-2" aria-label="Role technologies">
+                  {job.tags.map((tag) => (
+                    <li class="rounded bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Education & Certifications -->
+    <div class="py-12 border-b border-[var(--border-subtle)]">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-olive)]">
+        Academic &amp; Professional Credentials
+      </p>
+      <h2 class="font-serif-display mt-1 text-2xl text-[var(--text-primary)] sm:text-3xl">
+        Education &amp; Certifications
+      </h2>
+
+      <div class="mt-7 grid gap-8 md:grid-cols-2">
+        <div class="space-y-6">
+          {
+            siteConfig.education.map((edu) => (
+              <article class="border-t border-[var(--border-strong)] pt-4">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-serif-display text-xl text-[var(--text-primary)]">
+                    {edu.credential}
+                  </h3>
+                  <span class="font-mono text-xs text-[var(--text-muted)] shrink-0">
+                    {edu.period}
+                  </span>
+                </div>
+                <p class="mt-1 text-sm font-medium text-[var(--accent-gold)]">
+                  {edu.institution}
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {edu.focus}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+
+        <article class="border-t border-[var(--border-strong)] pt-4">
+          <h3 class="font-serif-display text-xl text-[var(--text-primary)]">
+            Certifications &amp; Technical Foundations
+          </h3>
+          <ul class="mt-4 divide-y divide-[var(--border-subtle)]">
+            {
+              siteConfig.certifications.map((cert) => (
+                <li class="py-3 first:pt-0 last:pb-0">
+                  <p class="text-sm font-semibold text-[var(--text-primary)]">
+                    {cert.name}
+                  </p>
+                  <p class="mt-0.5 font-mono text-xs text-[var(--text-muted)]">
+                    {cert.issuer} · {cert.issued}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- Core Technical & Domain Skills Matrix -->
+    <div class="pt-12">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+        Capabilities Matrix
+      </p>
+      <h2 class="font-serif-display mt-1 text-2xl text-[var(--text-primary)] sm:text-3xl">
+        Technical &amp; Domain Skills
+      </h2>
+      <p class="mt-2 mb-8 text-sm text-[var(--text-secondary)]">
+        Grouped by functional domain across production enterprise and self-hosted environments.
+      </p>
+      <SkillMatrix />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,41 @@
+name: CI Build & Privacy Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Astro & TypeScript checks
+        run: npx astro check
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Verify no personal PII or private files leaked
+        run: |
+          if git ls-files | grep -qE '^(Profile\.pdf|portfolio_briefing_dossier\.md|Designer\.png)$'; then
+            echo "ERROR: Private source file is tracked in git!"
+            exit 1
+          fi
+          if grep -riq 'iserrano041997' dist/ src/ public/; then
+            echo "ERROR: Personal email string detected in build or source!"
+            exit 1
+          fi
+          echo "Privacy and build verification passed."

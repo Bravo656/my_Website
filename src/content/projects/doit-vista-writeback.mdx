@@ -1,0 +1,56 @@
+---
+title: "Databricks-Connected Fiscal & Payroll BI Suite + Power App Writeback"
+shortTitle: "DoIT VISTA BI & Writeback"
+slug: "doit-vista-writeback"
+domain: "Enterprise Data Engineering · Business Intelligence · Low-Code Writeback"
+category: "Enterprise Data & BI"
+summary: "Unified payroll and fiscal reporting connecting SAP extracts, IBM DB2, Azure Data Factory, and Databricks Unity Catalog into version-controlled Power BI semantic models with embedded Dataverse writeback."
+impactMetric: "Eliminated fragile spreadsheet reconciliation exports via embedded Model-Driven Power App writeback"
+featured: true
+order: 1
+role: "Information Services Specialist II"
+context: "Enterprise (State of Illinois DoIT)"
+stack:
+  - "Power BI"
+  - "DAX & Power Query (M)"
+  - "TMDL & Deployment Pipelines"
+  - "Azure Databricks (Unity Catalog)"
+  - "Azure Data Factory"
+  - "SAP & IBM DB2"
+  - "SQL Server (SSMS)"
+  - "Model-Driven Power App"
+  - "Microsoft Dataverse"
+diagramId: "doit-vista-writeback"
+systemBadges:
+  - label: "State of Illinois DoIT Enterprise Environment"
+    kind: "environment"
+  - label: "DoIT-VISTA-Writeback Prototype"
+    kind: "environment"
+screenshotNote: "Enterprise internal dashboards and agency fiscal datasets remain non-public; sanitized architectural flows are illustrated above."
+---
+
+import ArchitectureDiagram from '../../components/diagrams/ArchitectureDiagram.astro';
+
+## Problem Statement
+
+Agency fiscal and payroll analysts needed unified visibility across fragmented legacy and modern data sources—including SAP extracts, IBM DB2, SQL Server, and Azure Databricks. At the same time, analysts required a governed mechanism to reconcile discrepancies and record adjustments without exporting data into disconnected spreadsheets or bypassing audit trails.
+
+## System Architecture
+
+<ArchitectureDiagram diagramId="doit-vista-writeback" />
+
+Data pipelines orchestrated through **Azure Data Factory** land and curate payroll and fiscal datasets inside **Azure Databricks** following Medallion architecture layers and **Unity Catalog** governance. Curated tables feed **Power BI semantic models** built with custom **DAX** (pay-period logic, rolling averages, cumulative fiscal metrics), **Power Query (M)** transformations, and **Tabular Model Definition Language (TMDL)** promoted through structured Dev, Test, and Prod deployment pipelines.
+
+To close the operational loop, the `DoIT-VISTA-Writeback` prototype embeds a **Model-Driven Power App** backed by **Microsoft Dataverse** directly inside the reporting experience, allowing authorized analysts to submit reconciled adjustments in context.
+
+## Engineering & Safety Decisions
+
+- **Version-Controlled Semantic Models (TMDL):** Managing model definitions through TMDL and structured Dev/Test/Prod deployment pipelines ensures DAX measures and relationship changes are reviewable and promoted safely without ad-hoc production edits.
+- **Governed Writeback Instead of CSV Exports:** Embedding Dataverse writeback inside the BI surface preserves role-based access control and record-level auditability while eliminating manual spreadsheet re-uploads.
+- **Pay-Period & Fiscal Calendar Precision:** Custom DAX time-intelligence measures align reporting directly with state payroll cycles rather than generic calendar-month defaults.
+
+## Technical Stack & Outcomes
+
+- **Unified Cross-Source Visibility:** Consolidated SAP data extracts, IBM DB2, SQL Server (SSMS), and Databricks Lakehouse layers into coherent executive semantic models.
+- **Reduced Manual Reconciliation Friction:** Demonstrated a closed-loop BI + Dataverse writeback pattern enabling analysts to validate and reconcile records without leaving the reporting workflow.
+- **Cross-Team Advisory:** Partnered with internal engineering teams, agency fiscal stakeholders, and Microsoft technical contacts on semantic model optimization and licensing/permissions alignment.

@@ -1,0 +1,283 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+import headshotImg from '../assets/headshot.png';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title={`${siteConfig.name} — ${siteConfig.headline}`}
+  description="Portfolio of Ignacio Serrano: Enterprise Data Engineer, Microsoft 365 / Power Platform Architect, and Applied AI Systems Builder in Springfield, Illinois."
+>
+  <!-- Editorial Hero -->
+  <section class="mx-auto max-w-5xl px-4 pt-12 pb-14 sm:px-6 md:pt-18 md:pb-20 border-b border-[var(--border-subtle)]">
+    <div class="grid items-center gap-10 md:grid-cols-[1.45fr_0.75fr]">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+          {siteConfig.location} · Remote &amp; Midwest · {siteConfig.shortRole}
+        </p>
+
+        <h1 class="font-serif-display mt-4 text-3xl leading-[1.15] text-[var(--text-primary)] sm:text-5xl">
+          Turning fragmented infrastructure into governed, human-usable systems.
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.0625rem]">
+          I bridge backend cloud and enterprise data architecture with practical operational software—spanning
+          <strong class="font-semibold text-[var(--text-primary)]">Microsoft 365 GCC/GCC High</strong> governance,
+          <strong class="font-semibold text-[var(--text-primary)]">Azure Databricks &amp; Power BI</strong> semantic models, and production
+          <strong class="font-semibold text-[var(--text-primary)]">Oracle OCI, FastAPI, and MCP</strong> workflows.
+        </p>
+
+        <!-- Clean Inline Credential Strip -->
+        <ul
+          class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-[var(--text-muted)]"
+          aria-label="Credentials and background"
+        >
+          {
+            siteConfig.credentials.map((cred, index) => (
+              <li class="inline-flex items-center gap-3">
+                <span>{cred}</span>
+                {index < siteConfig.credentials.length - 1 && (
+                  <span aria-hidden="true" class="text-[var(--border-strong)]">·</span>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+
+        <!-- Editorial CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-5">
+          <a
+            href="/projects"
+            class="inline-flex min-h-11 items-center gap-2 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-[#faf8f3] no-underline transition-colors hover:bg-[var(--accent-olive-strong)]"
+          >
+            <span>Explore Case Studies</span>
+            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a
+            href="/resume"
+            class="inline-flex min-h-10 items-center border-b border-[var(--accent-olive)] pb-0.5 text-sm font-semibold text-[var(--text-primary)] no-underline hover:text-[var(--accent-olive)]"
+          >
+            View Executive Resume
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex min-h-10 items-center border-b border-[var(--border-strong)] pb-0.5 text-sm font-medium text-[var(--text-secondary)] no-underline hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]"
+          >
+            Get in Touch
+          </a>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-[var(--text-muted)]">
+          <a
+            href={siteConfig.social.linkedin.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="no-underline hover:text-[var(--accent-gold)]"
+          >
+            LinkedIn: {siteConfig.social.linkedin.handle}
+          </a>
+          <a
+            href={siteConfig.social.github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="no-underline hover:text-[var(--accent-olive)]"
+          >
+            GitHub: {siteConfig.social.github.handle}
+          </a>
+        </div>
+      </div>
+
+      <!-- Studio Portrait (Refined Monograph Frame) -->
+      <div class="mx-auto w-full max-w-[260px] md:max-w-[290px]">
+        <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
+          <div class="overflow-hidden rounded-md bg-[var(--bg-elevated)]">
+            <Image
+              src={headshotImg}
+              alt="Portrait of Ignacio Serrano"
+              widths={[400, 640]}
+              sizes="(max-width: 768px) 260px, 290px"
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[4/5] w-full object-cover object-top"
+            />
+          </div>
+          <div class="flex items-center justify-between px-1.5 pt-2.5 pb-1 text-xs">
+            <span class="font-medium text-[var(--text-primary)]">{siteConfig.name}</span>
+            <span class="font-mono text-[11px] text-[var(--accent-olive)]">Illinois</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Core Capability Pillars (Borderless Hairline Columns) -->
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <div class="mb-8">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-olive)]">
+        Practice Areas
+      </p>
+      <h2 class="font-serif-display mt-1 text-2xl text-[var(--text-primary)] sm:text-3xl">
+        Where Governance Meets Production Engineering
+      </h2>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3">
+      {
+        siteConfig.pillars.map((pillar) => (
+          <article class="border-t border-[var(--border-strong)] pt-5 flex flex-col justify-between">
+            <div>
+              <p class="font-mono text-xs text-[var(--accent-gold)]">
+                {pillar.eyebrow}
+              </p>
+              <h3 class="font-serif-display mt-2 text-xl text-[var(--text-primary)]">
+                {pillar.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {pillar.description}
+              </p>
+            </div>
+            <ul class="mt-5 space-y-1.5 border-t border-[var(--border-subtle)] pt-3.5 text-xs text-[var(--text-muted)]">
+              {pillar.highlights.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span aria-hidden="true" class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent-olive)]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 4 Flagship Case Studies: Editorial Architecture Index -->
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+          Selected Work
+        </p>
+        <h2 class="font-serif-display mt-1 text-2xl text-[var(--text-primary)] sm:text-3xl">
+          Architecture Index
+        </h2>
+        <p class="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
+          Enterprise State of Illinois DoIT initiatives alongside self-hosted cloud, database, and AI systems built for real operations.
+        </p>
+      </div>
+      <a
+        href="/projects"
+        class="inline-flex shrink-0 items-center gap-1.5 border-b border-[var(--accent-olive)] pb-0.5 text-sm font-semibold text-[var(--text-primary)] no-underline hover:text-[var(--accent-olive)]"
+      >
+        <span>All 6 case studies &amp; R&amp;D</span>
+        <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-strong)]">
+      {
+        featuredProjects.map((project) => {
+          const num = String(project.data.order).padStart(2, '0');
+          return (
+            <article class="group grid gap-4 py-7 md:grid-cols-[96px_1fr_auto] md:items-start">
+              <div class="font-mono text-xs font-semibold text-[var(--accent-gold)] md:pt-1">
+                NO. {num}
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+                  <span class="text-[var(--accent-olive)]">{project.data.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {project.data.context === 'Enterprise (State of Illinois DoIT)'
+                      ? 'Enterprise DoIT'
+                      : 'Independent Systems'}
+                  </span>
+                </div>
+
+                <h3 class="font-serif-display text-xl leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-gold)] transition-colors sm:text-2xl">
+                  <a href={`/projects/${project.data.slug}`} class="no-underline text-inherit">
+                    {project.data.title}
+                  </a>
+                </h3>
+
+                <p class="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {project.data.summary}{' '}
+                  <strong class="font-semibold text-[var(--accent-gold-strong)]">
+                    {project.data.impactMetric}.
+                  </strong>
+                </p>
+
+                <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Technology stack">
+                  {project.data.stack.slice(0, 4).map((tech) => (
+                    <li class="rounded bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="flex items-center md:justify-end md:pt-1">
+                <a
+                  href={`/projects/${project.data.slug}`}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] no-underline border-b border-transparent hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] transition-colors"
+                >
+                  <span>Inspect</span>
+                  <svg aria-hidden="true" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Recruiter / Hiring Manager CTA -->
+  <section class="mx-auto max-w-5xl px-4 pt-6 pb-16 sm:px-6">
+    <div class="border-y border-[var(--border-subtle)] bg-[var(--bg-elevated)]/55 px-6 py-8 sm:px-8 sm:py-10">
+      <div class="grid gap-6 md:grid-cols-[1.5fr_auto] md:items-center">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-olive)]">
+            Target Enterprise Scope
+          </p>
+          <h2 class="font-serif-display mt-2 text-2xl text-[var(--text-primary)] sm:text-[1.75rem]">
+            Open to Senior Data Engineering, BI &amp; M365 / Power Platform Architecture Roles
+          </h2>
+          <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Combining U.S. Army logistics discipline, an M.S. in Data Analytics, Professional Scrum Master I certification, and hands-on production delivery across regulated government tenants and self-hosted cloud systems.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 md:flex-col">
+          <a
+            href="/contact"
+            class="inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-[#faf8f3] no-underline transition-colors hover:bg-[var(--accent-olive-strong)]"
+          >
+            Reach Out Directly
+          </a>
+          <a
+            href="/about"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] no-underline hover:border-[var(--accent-gold)]"
+          >
+            Career Arc &amp; Skills
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

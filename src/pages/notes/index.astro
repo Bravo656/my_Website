@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config/site';
+
+const publishedNotes = (
+  await getCollection('notes', ({ data }) => !data.draft)
+).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<BaseLayout
+  title={`Notes — ${siteConfig.name}`}
+  description="Technical architecture notes on Power BI TMDL, M365 GCC governance, Oracle PL/SQL patterns, and human-in-the-loop MCP workflows."
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <header class="border-b border-[var(--border-subtle)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+        Technical Notes
+      </p>
+      <h1 class="font-serif-display mt-2 text-3xl text-[var(--text-primary)] sm:text-4xl">
+        Engineering &amp; Architecture Notes
+      </h1>
+      <p class="mt-3 text-base text-[var(--text-secondary)]">
+        Field notes from enterprise governance, semantic modeling, and self-hosted AI automation.
+      </p>
+    </header>
+
+    {
+      publishedNotes.length === 0 ? (
+        <div class="mt-8 border-l-2 border-[var(--accent-gold)] bg-[var(--bg-elevated)]/60 p-5">
+          <p class="text-sm text-[var(--text-secondary)]">
+            No published notes yet. Explore the{' '}
+            <a href="/projects" class="font-semibold text-[var(--accent-olive)]">
+              architecture case studies
+            </a>{' '}
+            for detailed system writeups.
+          </p>
+        </div>
+      ) : (
+        <ul class="mt-6 divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)]">
+          {publishedNotes.map((note) => (
+            <li class="py-6">
+              <article>
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
+                  <time datetime={note.data.publishedAt.toISOString()}>
+                    {note.data.publishedAt.toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    })}
+                  </time>
+                  <div class="flex flex-wrap gap-1.5">
+                    {note.data.tags.map((tag) => (
+                      <span class="rounded bg-[var(--bg-surface)] px-2 py-0.5 border border-[var(--border-subtle)]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <h2 class="font-serif-display mt-2 text-2xl text-[var(--text-primary)]">
+                  <a href={`/notes/${note.id}`} class="no-underline text-inherit hover:text-[var(--accent-gold)]">
+                    {note.data.title}
+                  </a>
+                </h2>
+                <p class="mt-2 text-sm text-[var(--text-secondary)]">
+                  {note.data.description}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</BaseLayout>

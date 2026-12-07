@@ -1,0 +1,460 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+
+const hasWeb3Forms = Boolean(siteConfig.web3FormsKey);
+const enableConsulting = siteConfig.features.enableConsulting;
+
+const inquiryOptions = enableConsulting
+  ? [
+      'Recruiting / Full-Time Role Opportunity',
+      'General Professional Connection',
+      'Consulting: Power BI & Analytics Engineering',
+      'Consulting: M365 Governance & Power Platform',
+      'Consulting: Applied AI & Human-in-the-Loop Workflows',
+      'Consulting: Custom Cloud & E-Commerce Backend',
+    ]
+  : [
+      'Recruiting / Full-Time Role Opportunity',
+      'General Professional Connection',
+    ];
+---
+
+<BaseLayout
+  title={`Contact — ${siteConfig.name}`}
+  description="Connect with Ignacio Serrano regarding senior Data Engineering, Business Intelligence, M365 / Power Platform Architecture roles, or professional collaboration."
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+    <header class="max-w-2xl border-b border-[var(--border-subtle)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-gold)]">
+        Connect
+      </p>
+      <h1 class="font-serif-display mt-2 text-3xl text-[var(--text-primary)] sm:text-4xl">
+        Get in Touch
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+        {enableConsulting
+          ? 'Reach out regarding senior enterprise roles, architectural consulting inquiries, or technical collaboration.'
+          : 'Reach out regarding senior Data Engineering, Business Intelligence, or M365 / Power Platform Architecture roles and professional connections.'}
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[1.35fr_0.85fr]">
+      <!-- Single-Column Accessible Contact Form -->
+      <div class="surface-card rounded-xl p-6 sm:p-8">
+        <h2 id="contact-form-heading" class="font-serif-display text-2xl text-[var(--text-primary)]">
+          Send a Direct Message
+        </h2>
+        <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+          Fields marked with <span aria-hidden="true">*</span><span class="visually-hidden">an asterisk</span> are required.
+        </p>
+
+        {
+          !hasWeb3Forms && (
+            <div
+              role="note"
+              class="mt-4 rounded-md border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-tint)] p-4 text-xs leading-relaxed text-[var(--text-secondary)]"
+            >
+              <strong class="text-[var(--accent-gold-strong)]">Form Endpoint Pending Configuration:</strong>{' '}
+              Set <code class="font-mono">PUBLIC_WEB3FORMS_ACCESS_KEY</code> in your hosting environment to activate direct submissions. In the meantime, please connect via LinkedIn on the right.
+            </div>
+          )
+        }
+
+        <form
+          id="contact-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          aria-labelledby="contact-form-heading"
+          data-has-key={hasWeb3Forms ? 'true' : 'false'}
+          novalidate
+          class="mt-6 space-y-5"
+        >
+          {
+            hasWeb3Forms && (
+              <input type="hidden" name="access_key" value={siteConfig.web3FormsKey} />
+            )
+          }
+          <input
+            type="hidden"
+            name="subject"
+            value={`Portfolio Inquiry — ${siteConfig.name}`}
+          />
+
+          <!-- Accessible Honeypot (hidden from screen readers and keyboard order) -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="botcheck">Leave this field blank</label>
+            <input
+              id="botcheck"
+              type="checkbox"
+              name="botcheck"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="full-name" class="form-label">
+              Full name <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="full-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              enterkeyhint="next"
+              required
+              minlength="2"
+              aria-describedby="full-name-error"
+              class="form-control"
+            />
+            <p id="full-name-error" class="form-error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="email" class="form-label">
+              Work or reply email <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              required
+              aria-describedby="email-error"
+              class="form-control"
+            />
+            <p id="email-error" class="form-error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="organization" class="form-label">
+              Organization / Company <span class="text-xs font-normal text-[var(--text-muted)]">(optional)</span>
+            </label>
+            <input
+              id="organization"
+              name="organization"
+              type="text"
+              autocomplete="organization"
+              enterkeyhint="next"
+              class="form-control"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="inquiry-type" class="form-label">
+              Topic <span aria-hidden="true">*</span>
+            </label>
+            <select
+              id="inquiry-type"
+              name="inquiry_type"
+              required
+              aria-describedby="inquiry-type-error"
+              class="form-control"
+            >
+              {
+                inquiryOptions.map((option) => (
+                  <option value={option}>{option}</option>
+                ))
+              }
+            </select>
+            <p id="inquiry-type-error" class="form-error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="message" class="form-label">
+              Message <span aria-hidden="true">*</span>
+            </label>
+            <p id="message-hint" class="text-xs text-[var(--text-muted)]">
+              Share role scope, team context, or what you would like to discuss.
+            </p>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              minlength="10"
+              aria-describedby="message-hint message-error"
+              class="form-control min-h-32 resize-y"
+            ></textarea>
+            <p id="message-error" class="form-error" hidden></p>
+          </div>
+
+          <div
+            id="form-status"
+            role="status"
+            aria-live="polite"
+            class="hidden rounded-lg border px-4 py-3 text-sm"
+          ></div>
+
+          <button
+            id="submit-btn"
+            type="submit"
+            class="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[var(--text-primary)] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[var(--accent-olive-strong)] sm:w-auto"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Direct Profile Links -->
+      <aside class="space-y-6">
+        <div class="border-t border-[var(--border-strong)] pt-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent-olive)]">
+            Direct Profiles
+          </p>
+          <h2 class="font-serif-display mt-1 text-2xl text-[var(--text-primary)]">
+            LinkedIn &amp; GitHub
+          </h2>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            Prefer messaging directly on LinkedIn or reviewing repository hygiene on GitHub?
+          </p>
+
+          <div class="mt-5 space-y-3">
+            <a
+              href={siteConfig.social.linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="surface-card block rounded-lg p-4 no-underline transition-colors hover:border-[var(--accent-gold)]"
+            >
+              <span class="font-mono text-xs text-[var(--accent-gold)]">LinkedIn Profile</span>
+              <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">
+                {siteConfig.name}
+              </p>
+              <p class="mt-0.5 font-mono text-xs text-[var(--text-muted)]">
+                {siteConfig.social.linkedin.handle}
+              </p>
+            </a>
+
+            <a
+              href={siteConfig.social.github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="surface-card block rounded-lg p-4 no-underline transition-colors hover:border-[var(--accent-olive)]"
+            >
+              <span class="font-mono text-xs text-[var(--accent-olive)]">GitHub Profile</span>
+              <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">
+                Bravo656
+              </p>
+              <p class="mt-0.5 font-mono text-xs text-[var(--text-muted)]">
+                {siteConfig.social.github.handle}
+              </p>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-[var(--border-subtle)] pt-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">
+            Location &amp; Availability
+          </p>
+          <p class="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+            {siteConfig.location}
+          </p>
+          <p class="mt-1 text-sm text-[var(--text-secondary)]">
+            {siteConfig.availability}
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .form-control {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    min-height: 48px;
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.375rem;
+    border: 1.5px solid var(--border-strong);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+  }
+
+  .form-control:hover {
+    border-color: var(--accent-olive);
+  }
+
+  .form-control:user-invalid,
+  .form-control[aria-invalid="true"] {
+    border-color: var(--status-danger);
+  }
+
+  .form-error {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--status-danger);
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+  function getErrorElement(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+    return document.getElementById(`${field.id}-error`);
+  }
+
+  function validateField(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): boolean {
+    const errEl = getErrorElement(field);
+    let message = '';
+
+    if (field.validity.valueMissing) {
+      message = 'This field is required.';
+    } else if (field.validity.typeMismatch && field.type === 'email') {
+      message = 'Please enter a valid email address.';
+    } else if (field.validity.tooShort && 'minLength' in field) {
+      message = `Please enter at least ${field.minLength} characters.`;
+    }
+
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+      if (errEl) {
+        errEl.textContent = `Error: ${message}`;
+        errEl.hidden = false;
+      }
+      return false;
+    }
+
+    field.removeAttribute('aria-invalid');
+    if (errEl) {
+      errEl.textContent = '';
+      errEl.hidden = true;
+    }
+    return true;
+  }
+
+  function showStatus(kind: 'success' | 'error', text: string) {
+    if (!statusEl) return;
+    statusEl.classList.remove(
+      'hidden',
+      'border-[var(--accent-olive)]',
+      'bg-[var(--accent-olive-tint)]',
+      'text-[var(--text-primary)]',
+      'border-[var(--status-danger)]',
+      'bg-[var(--status-danger-tint)]',
+      'text-[var(--status-danger)]'
+    );
+
+    if (kind === 'success') {
+      statusEl.classList.add(
+        'border-[var(--accent-olive)]',
+        'bg-[var(--accent-olive-tint)]',
+        'text-[var(--text-primary)]'
+      );
+    } else {
+      statusEl.classList.add(
+        'border-[var(--status-danger)]',
+        'bg-[var(--status-danger-tint)]',
+        'text-[var(--status-danger)]'
+      );
+    }
+    statusEl.textContent = text;
+  }
+
+  if (form) {
+    const fields = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        'input[required], select[required], textarea[required]'
+      )
+    );
+
+    fields.forEach((field) => {
+      let dirty = false;
+      field.addEventListener('input', () => {
+        dirty = true;
+        if (field.getAttribute('aria-invalid') === 'true') {
+          validateField(field);
+        }
+      });
+      field.addEventListener('blur', () => {
+        if (dirty) validateField(field);
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      let firstInvalid: HTMLElement | null = null;
+      for (const field of fields) {
+        const valid = validateField(field);
+        if (!valid && !firstInvalid) {
+          firstInvalid = field;
+        }
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      if (form.dataset.hasKey !== 'true') {
+        showStatus(
+          'error',
+          'Direct form submissions are not active yet (missing PUBLIC_WEB3FORMS_ACCESS_KEY). Please reach out via LinkedIn.'
+        );
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          form.reset();
+          showStatus(
+            'success',
+            'Message sent. Thank you for reaching out—I will follow up shortly.'
+          );
+        } else {
+          showStatus(
+            'error',
+            'Unable to send message right now. Please connect via LinkedIn instead.'
+          );
+        }
+      } catch (_err) {
+        showStatus(
+          'error',
+          'Network error while sending message. Please connect via LinkedIn instead.'
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }
+      }
+    });
+  }
+</script>

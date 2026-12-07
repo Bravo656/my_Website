@@ -1,0 +1,56 @@
+---
+title: "nifty-draft — Human-in-the-Loop Multi-Agent Vision & Listing Pipeline"
+shortTitle: "nifty-draft Vision & MCP Pipeline"
+slug: "nifty-draft-vision-pipeline"
+domain: "Applied AI · Agentic Automation · E-Commerce Operations"
+category: "Cloud & Applied AI"
+summary: "Containerized Python multi-modal vision pipeline triggered from Slack that parses SKU labels, pauses at an interactive human approval gate, extracts measurements, and creates $1.00 unpublished drafts via MCP."
+impactMetric: "Zero autonomous publishing risk via interactive Slack SKU gates, $1.00 draft defaults, and idempotent GCS archival"
+featured: true
+order: 4
+role: "Founder & Lead Systems Engineer"
+context: "Independent Production Engineering"
+stack:
+  - "Python (uv)"
+  - "Docker"
+  - "Slack Events API"
+  - "Google Cloud Storage"
+  - "Multi-Modal LLMs (Gemini / DeepSeek)"
+  - "Model Context Protocol (MCP)"
+  - "Caddy 2"
+diagramId: "nifty-draft-vision-pipeline"
+systemBadges:
+  - label: "nifty.figureitoutsolutions.tech (Webhook Endpoint)"
+    kind: "endpoint"
+  - label: "OCI ARM64 Container Stack"
+    kind: "environment"
+screenshotNote: "Webhook endpoints have no public UI; an anonymized Slack approval-gate screenshot can be added here later."
+---
+
+import ArchitectureDiagram from '../../components/diagrams/ArchitectureDiagram.astro';
+
+## Problem Statement
+
+Creating accurate multi-marketplace listings from raw product photography is repetitive and error-prone—especially when transcribing physical SKU labels, reading tape-measure dimensions on garments, assessing condition, and mapping platform-specific category attributes. Fully autonomous publishing is unacceptable because a misread SKU or hallucinated measurement creates real inventory and fulfillment errors.
+
+## System Architecture
+
+<ArchitectureDiagram diagramId="nifty-draft-vision-pipeline" />
+
+`nifty-draft` runs as a containerized **Python (`uv`)** service on OCI ARM64 Linux behind **Caddy 2**, triggered directly from Slack commands (`@bot run`, `@bot folders`, `@bot status`, `dry-run`, `limit=N`).
+
+1. **Ingestion & SKU Parsing:** Pulls raw photo batches from Google Cloud Storage (`nifty_draft_ingestion`), parses standardized SKU labels (`YYMM-NNNN-COG-WEIGHT`), and automatically adds packaging weight offsets.
+2. **Human-in-the-Loop Gate:** Pauses execution mid-run in Slack, posting each cropped SKU label photo alongside its parsed string for interactive **Edit SKU / Approve All / Abort** review before any draft creation begins.
+3. **Multi-Model Vision Routing:** Routes approved batches by task complexity—using **Gemini** models for full tape-measure measurement extraction or faster flash/**DeepSeek** tiers for tag-only runs—and resolves structured marketplace attributes.
+4. **Draft-First MCP Execution & Archival:** Saves strictly **unpublished drafts** with `$1.00` placeholder pricing via the **Nifty MCP server**, then moves processed photos into timestamped `processed/` GCS prefixes only on successful non-dry runs.
+
+## Engineering & Safety Decisions
+
+- **Mandatory Pre-Write Human Checkpoint:** Cropped visual proof of every SKU label is verified in Slack before calling downstream vision or listing tools, catching misreads early.
+- **Unpublished `$1.00` Draft Default:** Even after vision extraction completes, listings never go live automatically—placeholder pricing forces a final human review before marketplace publication.
+- **Idempotent Queue & Dry-Run Mode:** Failed or skipped items stay in the ingestion prefix for clean retry, while `dry-run` and `limit=N` flags enable safe production verification.
+
+## Technical Stack & Outcomes
+
+- **Controlled Listing Velocity:** Automates tedious photo-to-draft data entry while preserving strict human ownership over SKU accuracy and live pricing.
+- **Cost-Aware Model Routing:** Balances extraction accuracy against token latency and cost per batch using per-run model selection.

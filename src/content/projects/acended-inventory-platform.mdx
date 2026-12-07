@@ -1,0 +1,58 @@
+---
+title: "Acended & InventorySystem — Cloud-Native Inventory, BOM & Accounting Platform"
+shortTitle: "Acended & OCI Inventory Ledger"
+slug: "acended-inventory-platform"
+domain: "Full-Stack Cloud Engineering · Relational Database Design · Analytics"
+category: "Cloud & Applied AI"
+summary: "Proprietary production inventory, Bill of Materials (BOM), and Weighted Average Cost (WAC) accounting ledger built on OCI Autonomous Database 26ai, FastAPI, Next.js, and Power BI (.pbip)."
+impactMetric: "Database-enforced WAC & cost-at-sale integrity across single units, kitted BOM bundles, and Power BI analytics"
+featured: true
+order: 3
+role: "Founder & Lead Systems Engineer"
+context: "Independent Production Engineering"
+stack:
+  - "Next.js & TypeScript"
+  - "Python & FastAPI"
+  - "Oracle Autonomous DB 26ai"
+  - "SQL & PL/SQL"
+  - "Oracle APEX"
+  - "Power BI (.pbip)"
+  - "Docker & GitHub Actions"
+  - "Google OAuth"
+diagramId: "acended-inventory-platform"
+systemBadges:
+  - label: "app.figureitoutsolutions.tech (Google OAuth Protected)"
+    kind: "endpoint"
+  - label: "Bravo656/Acended (Private Repo)"
+    kind: "repo"
+  - label: "Bravo656/InventorySystem (Private Repo)"
+    kind: "repo"
+screenshotNote: "Production web surfaces are authenticated via Google OAuth; placeholder reserved for future redacted UI walkthrough captures."
+---
+
+import ArchitectureDiagram from '../../components/diagrams/ArchitectureDiagram.astro';
+
+## Problem Statement
+
+Generic resale spreadsheets and SaaS cross-listers break down when an operation sells both standalone items and bundled kits (Bill of Materials) while requiring accurate **Weighted Average Cost (WAC)**, COGS attribution, and an auditable sales ledger. Relying on client-side formulas introduces silent cost-basis drift whenever inventory lots arrive at different unit costs.
+
+## System Architecture
+
+<ArchitectureDiagram diagramId="acended-inventory-platform" />
+
+The platform centers on a normalized relational core inside **Oracle Cloud Infrastructure (OCI) Autonomous Database 26ai** separating raw components (`TBL_COMPONENTS`), sellable SKUs (`TBL_PRODUCTS`), Bill of Materials relationships (`TBL_BOM`), and financial transactions (`TBL_SALES_LEDGER`).
+
+Custom **PL/SQL stored procedures** (`SP_ADD_INVENTORY`) recalculate Weighted Average Cost atomically on intake, while database audit triggers capture cost-at-sale snapshots on ledger writes. Analytical views (`V_AVAILABLE_INVENTORY`, `V_SALES_FINANCIALS`) expose clean, read-optimized surfaces directly to **Power BI (`.pbip`)** semantic models and **Oracle APEX** administrative views.
+
+On the application tier, a **Next.js (`Acended`)** web interface authenticated with **Google OAuth** communicates with **FastAPI** backend services packaged via **Docker** and validated with **GitHub Actions** CI pipelines.
+
+## Engineering & Safety Decisions
+
+- **Database-Enforced Accounting Integrity:** Cost recalculation and BOM validation live inside PL/SQL procedures and triggers rather than frontend or ad-hoc API code—guaranteeing consistency even across multiple clients or admin tools.
+- **Least-Privilege Database Roles:** Separates human/application database roles from read-scoped analytical or AI agent roles to minimize blast radius.
+- **Automated CI Validation:** GitHub Actions workflows validate web builds, Python/shell tooling, and container images prior to deployment onto OCI ARM64 compute.
+
+## Technical Stack & Outcomes
+
+- **Accurate Margin & BOM Tracking:** Replaced error-prone spreadsheets with an auditable ledger handling raw components, multi-item kits, and historical cost-at-sale attribution.
+- **End-to-End Analytics Integration:** Connects operational database views directly to version-controlled Power BI `.pbip` reports tracking sell-through and unit economics.

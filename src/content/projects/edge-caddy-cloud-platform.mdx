@@ -1,0 +1,51 @@
+---
+title: "Self-Hosted Multi-App Edge Proxy & Cloud Deployment Platform"
+shortTitle: "Caddy 2 Edge Cloud Platform"
+slug: "edge-caddy-cloud-platform"
+domain: "Cloud Infrastructure · DevOps · Self-Hosting"
+category: "Cloud & Applied AI"
+summary: "Decoupled shared edge reverse proxy pattern on OCI Ampere ARM64 Linux hosting multiple independent Docker Compose apps behind automatic TLS 1.3 / HTTP/3 with zero exposed app host ports."
+impactMetric: "Zero-downtime config validation & reloads across isolated multi-app Docker stacks on a single ARM64 VM"
+featured: false
+order: 5
+role: "Lead Systems Engineer"
+context: "Independent Production Engineering"
+stack:
+  - "Oracle Cloud Infrastructure (ARM64)"
+  - "Docker & Docker Compose"
+  - "Caddy 2 (Alpine)"
+  - "Shell Scripting (deploy.sh)"
+  - "Let's Encrypt TLS 1.3 / HTTP/3"
+diagramId: "edge-caddy-cloud-platform"
+systemBadges:
+  - label: "figureitoutsolutions.tech Edge Network"
+    kind: "environment"
+  - label: "OCI Ampere A1 ARM64 Linux"
+    kind: "environment"
+screenshotNote: "Infrastructure configuration project; server IPs, SSH details, and internal routing secrets are excluded."
+---
+
+import ArchitectureDiagram from '../../components/diagrams/ArchitectureDiagram.astro';
+
+## Problem Statement
+
+Running multiple independent web apps and webhook services on a single cost-efficient cloud VM quickly becomes brittle when apps bind host ports directly, duplicate TLS certificate renewals, or share monolithic Compose files that couple unrelated deployments together.
+
+## System Architecture
+
+<ArchitectureDiagram diagramId="edge-caddy-cloud-platform" />
+
+Hosted on an **OCI Ampere A1 ARM64 Ubuntu VM**, the platform separates edge ingress from application lifecycles via a shared external Docker bridge network (`edge`):
+
+- **Single Ingress Owner (`edge-caddy`):** One lightweight Caddy 2 Alpine container owns public ports `80` and `443`, managing automatic Let's Encrypt certificates, TLS 1.3, HTTP/2, and HTTP/3 QUIC.
+- **Zero Public App Ports:** Individual services (`acended-app`, `nifty-draft`, `mtg-tcgplayer-lister`) run in completely separate Docker Compose stacks with zero ports published to the host network interface.
+- **Declarative Route Drop-Ins:** Each deployment drops an isolated `site.caddy` snippet into the edge proxy directory and runs automated validation (`caddy validate`) prior to a zero-downtime reload (`caddy reload`).
+
+## Engineering & Safety Decisions
+
+- **Validate Before Reload:** Deployment scripts (`deploy.sh`) never blindly restart ingress—syntax and upstream checks run via `caddy validate` before applying changes, preventing a single misconfigured app from taking down sibling services.
+- **Blast-Radius Isolation:** Each application maintains its own repository, `.env`, secrets scope, and container lifecycle while sharing only the `edge` bridge network.
+
+## Technical Stack & Outcomes
+
+- **Clean Multi-Tenant Solo Ops:** Hosts production Next.js apps, Python webhook services, and static web utilities cleanly on one ARM64 node with predictable TLS management and rapid rollbacks.

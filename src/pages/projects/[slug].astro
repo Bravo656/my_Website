@@ -1,0 +1,182 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return projects.map((project, index) => ({
+    params: { slug: project.data.slug },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+const {
+  title,
+  domain,
+  category,
+  summary,
+  impactMetric,
+  role,
+  context,
+  stack,
+  systemBadges,
+  screenshotNote,
+  order,
+} = project.data;
+const numLabel = String(order).padStart(2, '0');
+---
+
+<BaseLayout
+  title={`${project.data.shortTitle} — ${siteConfig.name}`}
+  description={summary}
+  ogType="article"
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-6 font-mono text-xs text-[var(--text-muted)]">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="no-underline hover:text-[var(--accent-gold)]">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/projects" class="no-underline hover:text-[var(--accent-gold)]">Projects</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-[var(--text-primary)]" aria-current="page">{project.data.shortTitle}</li>
+      </ol>
+    </nav>
+
+    <!-- Case Study Header -->
+    <header class="border-b border-[var(--border-subtle)] pb-8">
+      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <span class="font-semibold text-[var(--accent-gold)]">NO. {numLabel}</span>
+        <span aria-hidden="true" class="text-[var(--border-strong)]">/</span>
+        <span class="rounded border border-[var(--accent-olive)]/35 bg-[var(--accent-olive-tint)] px-2.5 py-0.5 font-medium text-[var(--accent-olive)]">
+          {category}
+        </span>
+        <span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[var(--text-secondary)]">
+          {context}
+        </span>
+      </div>
+
+      <h1 class="font-serif-display mt-4 text-3xl leading-tight text-[var(--text-primary)] sm:text-4xl">
+        {title}
+      </h1>
+
+      <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">
+        {domain} · Role: {role}
+      </p>
+
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        {summary}
+      </p>
+
+      <div class="mt-6 border-l-2 border-[var(--accent-gold)] bg-[var(--bg-elevated)]/70 px-4 py-3">
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-gold)]">
+          Key Outcome
+        </p>
+        <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">
+          {impactMetric}
+        </p>
+      </div>
+
+      <!-- Non-clickable architectural system badges & stack -->
+      {
+        systemBadges.length > 0 && (
+          <div class="mt-5 flex flex-wrap gap-2" aria-label="System identifiers">
+            {systemBadges.map((badge) => (
+              <span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-muted)]">
+                {badge.label}
+              </span>
+            ))}
+          </div>
+        )
+      }
+
+      <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Technology stack">
+        {
+          stack.map((tech) => (
+            <li class="rounded bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+              {tech}
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <!-- MDX Body (includes ArchitectureDiagram) -->
+    <div class="mdx-prose mt-8">
+      <Content />
+    </div>
+
+    <!-- Optional Clean Screenshot Slot -->
+    {
+      screenshotNote && (
+        <aside class="surface-card mt-10 rounded-lg border-dashed p-5">
+          <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+            Visual Artifact Note
+          </p>
+          <p class="mt-1.5 text-sm text-[var(--text-secondary)]">
+            {screenshotNote}
+          </p>
+        </aside>
+      )
+    }
+
+    <!-- Next / Previous Case Study Navigation -->
+    <nav
+      aria-label="Case study pagination"
+      class="mt-12 grid gap-4 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-2"
+    >
+      <div>
+        {
+          prevProject && (
+            <a
+              href={`/projects/${prevProject.data.slug}`}
+              class="surface-card block rounded-lg p-4 no-underline transition-colors hover:border-[var(--accent-olive)]"
+            >
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5" />
+                  <path d="m12 19-7-7 7-7" />
+                </svg>
+                <span>Previous</span>
+              </span>
+              <p class="font-serif-display mt-1 text-lg text-[var(--text-primary)]">
+                {prevProject.data.shortTitle}
+              </p>
+            </a>
+          )
+        }
+      </div>
+      <div>
+        {
+          nextProject && (
+            <a
+              href={`/projects/${nextProject.data.slug}`}
+              class="surface-card block rounded-lg p-4 text-right no-underline transition-colors hover:border-[var(--accent-gold)]"
+            >
+              <span class="inline-flex items-center justify-end gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                <span>Next</span>
+                <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+              <p class="font-serif-display mt-1 text-lg text-[var(--text-primary)]">
+                {nextProject.data.shortTitle}
+              </p>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+</BaseLayout>
